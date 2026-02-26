@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajuda - CRM Online</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .card {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .bg-primary-gradient {
+            background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'dashboard' %}">🚀 CRM Online</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Clientes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'team_management' %}">Equipe</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active fw-bold" href="{% url 'help' %}">
+                            <i class="bi bi-question-circle-fill"></i> Ajuda
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-danger" href="{% url 'logout' %}">Sair</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary-gradient py-3" style="border-radius: 12px 12px 0 0;">
+                        <h4 class="mb-0 fw-bold"><i class="bi bi-book"></i> Tutorial do CRM Online</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-primary mb-3">1. Visão Geral</h5>
+                        <p class="text-muted">
+                            O CRM Online foi desenhado para facilitar o dia a dia de gestores e vendedores. Ele
+                            baseia-se em <strong>Atividades</strong> e <strong>Clientes</strong>, todos conectados a uma
+                            ou mais empresas.
+                        </p>
+
+                        <hr>
+
+                        <h5 class="fw-bold text-primary mb-3 mt-4">2. O Dashboard</h5>
+                        <p class="text-muted">
+                            A tela de Dashboard é o seu painel de controle principal. Nela você verá:
+                        </p>
+                        <ul>
+                            <li class="text-muted"><strong>Lembretes do Dia:</strong> Avisos de tarefas que você
+                                configurou para a data de hoje.</li>
+                            <li class="text-muted"><strong>Atividades Pendentes:</strong> Suas próximas reuniões,
+                                visitas e ligações já agendadas com os respectivos clientes.</li>
+                        </ul>
+
+                        <hr>
+
+                        <h5 class="fw-bold text-primary mb-3 mt-4">3. Gestão de Contatos e Atividades</h5>
+                        <p class="text-muted">
+                            Dois fluxos cruciais definem este sistema:
+                        </p>
+                        <ol>
+                            <li class="text-muted"><strong>Cadastrar Cliente:</strong> Crie um novo registro de cliente,
+                                vinculando ele diretamente a um "Vendedor Responsável". Nos bastidores, um histórico do
+                                responsável é salvo se você alterá-lo futuramente.</li>
+                            <li class="text-muted"><strong>Agendar Atividade:</strong> Marque consultas (Reunião, Visita
+                                ou Ligação), descreva os objetivos e convide membros da sua equipe. Quem for convidado
+                                será notificado via e-mail e poderá confirmar ou rejeitar a participação.</li>
+                        </ol>
+
+                        <hr>
+
+                        <h5 class="fw-bold text-primary mb-3 mt-4">4. Cadastro Inicial via Painel Admin</h5>
+                        <p class="text-muted">A configuração inicial do sistema deve ser feita pelo Painel
+                            Administrativo do Django (<code>/admin</code>):</p>
+                        <ol>
+                            <li class="text-muted"><strong>Criar Usuários:</strong> Acesse "Users" para cadastrar os
+                                funcionários e vendedores.</li>
+                            <li class="text-muted"><strong>Criar Empresa:</strong> Acesse "Companies" para registrar a
+                                empresa matriz ou filiais.</li>
+                            <li class="text-muted"><strong>Vincular Funcionários:</strong> Acesse "Employments" para
+                                ligar os usuários às empresas, definindo seus papéis (OWNER, ADMIN, EMPLOYEE) e
+                                aprovando seus acessos.</li>
+                        </ol>
+
+                        <hr>
+
+                        <h5 class="fw-bold text-primary mb-3 mt-4">5. Hierarquia e Controle de Acessos</h5>
+                        <p class="text-muted">Existem regras claras de permissão no Laboratório:</p>
+                        <ul>
+                            <li class="text-muted"><strong>Proprietários (OWNER)</strong> - Têm acesso ilimitado. Podem
+                                gerenciar a empresa matriz e promover funcionários a Admin.</li>
+                            <li class="text-muted"><strong>Administradores (ADMIN)</strong> - Podem aprovar os cadastros
+                                de novos "Funcionários Comuns" e gerenciar o painel de Equipe.</li>
+                            <li class="text-muted"><strong>Funcionários (EMPLOYEE)</strong> - Usam o sistema para o
+                                trabalho diário com status "Pendente" até que um administrador o aprove.</li>
+                        </ul>
+
+                        <div class="alert alert-info mt-4 pb-0">
+                            <p><strong><i class="bi bi-info-circle"></i> Dica:</strong> Se precisar de qualquer suporte
+                                técnico avise os administradores da sua filial!</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

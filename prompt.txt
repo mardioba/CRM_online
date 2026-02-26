@@ -1,0 +1,63 @@
+"Aja como um desenvolvedor Django Sênior. Desenvolva um sistema de CRM Online utilizando Python 3.x e Django 5.x, baseado na lógica de um laboratório de sistemas de gestão de clientes.
+
+Especificações Técnicas:
+
+    Modelagem de Dados (Models):
+
+        User Customizado: Utilizar AbstractUser para incluir campos extras se necessário.
+
+        Empresa (Company): Nome, CNPJ/NIF, data de criação.
+
+        Vínculo Empregatício: Tabela intermédia entre User e Empresa com "papéis" (Proprietário, Administrador, Funcionário Comum) e status de aprovação.
+
+        Cliente (Customer): Dados básicos, vínculo com uma Empresa e um Vendedor Responsável (FK para User).
+
+        Histórico de Vendedor: Log automático sempre que o vendedor responsável por um cliente for alterado.
+
+        Atividade (Activity): Tipo (reunião, visita, ligação), descrição, data/hora, cliente relacionado e criador.
+
+        Participantes da Atividade: Relação Many-to-Many entre Atividade e User para convites (com status: pendente, aceito, rejeitado).
+
+        Lembrete (Reminder): Configuração de data/hora e mensagem para notificações.
+
+    Lógica de Negócio (Business Logic):
+
+        Hierarquia de Permissões: - Quem cadastra a empresa é o Proprietário.
+
+            Proprietários podem promover funcionários a Administradores.
+
+            Funcionários novos ficam com status "Pendente" até serem aprovados por um Admin ou Proprietário.
+
+        Convites: Ao criar uma atividade e convidar funcionários, disparar logicamente um envio de e-mail (pode usar o backend de console do Django para simulação).
+
+    Interface (Templates/Frontend):
+
+        Utilizar Bootstrap 5 para o layout.
+
+        Dashboard inicial mostrando os lembretes do dia e atividades pendentes.
+
+        CRUD completo para Clientes e Atividades.
+
+        Painel de Gestão de Equipa (exclusivo para Admins/Proprietários).
+
+    Requisitos de Código:
+
+        Código limpo, seguindo PEP 8.
+
+        Uso de Django Signals para gravar o histórico de troca de vendedores.
+
+        Uso de Class-Based Views (CBVs) para os CRUDs.
+
+        Proteção de rotas com LoginRequiredMixin e UserPassesTestMixin.
+
+Instrução de Resposta:
+"Gere primeiro a estrutura de models.py e admin.py. Em seguida, forneça a lógica das views.py focada no sistema de permissões de empresa e o template principal do Dashboard."
+
+Arquivo requirements.txt
+
+Guia de instalação e execução
+
+Usuário admin padrão
+
+Documentação técnica e funcional
+Crie um readme profissional para o girhub.com e o arquivo requirements.txt
